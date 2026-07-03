@@ -6,7 +6,8 @@
       "version": "6.0.23",
       "commands": [
         "sitecore"
-      ]
+      ],
+      "rollForward": true
     }
   }
 }
