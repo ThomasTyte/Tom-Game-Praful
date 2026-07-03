@@ -35,7 +35,7 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
   const [loginError, setLoginError] = useState<string>('');
 
   const profileDropdownRef = useRef<HTMLDivElement>(null);
-  const searchContainerRef = useRef<HTMLDivElement>(null);
+  const searchContainerRef = useRef<HTMLFormElement>(null);
 
   // CORE AUTHENTICATION SYNC LAYER
   const syncAuthenticationState = () => {
@@ -43,21 +43,18 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
       const authStatus = localStorage.getItem('isUserAuthenticated') === 'true';
       const storedUser = localStorage.getItem('authenticatedProfileId') || '';
       
-      // Instantly react to state transitions made by alternative profile layouts
       setIsLoggedIn(authStatus);
       setCurrentUsername(storedUser);
     }
   };
 
   useEffect(() => {
-    // Run initial verification pass on component mount
     syncAuthenticationState();
 
     const handleGlobalAuthMessage = () => {
       syncAuthenticationState();
     };
 
-    // Subscriptions connecting tracking channels between components
     window.addEventListener('profileSessionChange', handleGlobalAuthMessage);
     window.addEventListener('storage', handleGlobalAuthMessage);
     window.addEventListener('navbarAuthUpdate', handleGlobalAuthMessage);
@@ -82,22 +79,18 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Extract Sitecore layout tree nodes safely
   const rawItems: any[] = fields?.data?.item?.children?.results || fields?.item?.children?.results || fields?.items || [];
   
-  // Filter items to make sure we are only looking at valid game items, not data configurations
   const allGames = rawItems.filter(item => {
     const systemName = (item?.name || '').toLowerCase();
     return systemName !== 'data' && systemName !== 'games' && !item?.Username;
   });
 
-  // Filter games based on what the user types into the input box
   const filteredGames = allGames.filter((game) => {
     const title = (game?.gameTitle?.value || game?.titleAlternative?.value || game?.name || '').toLowerCase();
     return title.includes(searchQuery.toLowerCase());
   });
 
-  // Handle Search Submission (When pressing Enter or clicking the magnifying glass)
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (filteredGames.length > 0) {
@@ -106,7 +99,6 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
     }
   };
 
-  // ROBUST AUTH LOGIN HANDLER WITH AUTOMATIC TRANSMISSION BROADCASTS
   const handleModalLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
@@ -123,11 +115,9 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
         setCurrentUsername(typedUser);
         setIsLoginModalOpen(false);
         
-        // Wipe inputs to reset layout forms clean
         setUsernameInput('');
         setPasswordInput('');
 
-        // Fire interlock alerts across active framework hooks
         window.dispatchEvent(new Event('profileSessionChange'));
         window.dispatchEvent(new Event('storage'));
         window.dispatchEvent(new Event('navbarAuthUpdate'));
@@ -146,7 +136,6 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
       setCurrentUsername('');
       setIsProfileDropdownOpen(false);
       
-      // Fire teardown alerts across active framework hooks
       window.dispatchEvent(new Event('profileSessionChange'));
       window.dispatchEvent(new Event('storage'));
       window.dispatchEvent(new Event('navbarAuthUpdate'));
@@ -180,7 +169,6 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px', justifyContent: 'flex-end', flexGrow: 1 }}>
             
-            {/* SEARCH INPUT AND SEARCH BUTTON CONTAINER WITH STABLE ROUTING */}
             <form onSubmit={handleSearchSubmit} ref={searchContainerRef} style={{ display: 'flex', alignItems: 'center', gap: '6px', position: 'relative', width: '100%', maxWidth: '320px' }}>
               <div style={{ position: 'relative', flexGrow: 1 }}>
                 <input
@@ -195,7 +183,6 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
                   style={{ padding: '8px 14px', fontSize: '14px', borderRadius: '3px 0 0 3px', border: '1px solid #000', borderRight: 'none', background: '#16202d', color: '#fff', outline: 'none', width: '100%', boxSizing: 'border-box' }}
                 />
 
-                {/* SEARCH RESULTS DROPDOWN WITH FIXED ROUTING */}
                 {isDropdownOpen && searchQuery.trim() !== '' && (
                   <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, marginTop: '4px', background: '#3d4450', border: '1px solid #4f5868', borderRadius: '4px', boxShadow: '0 4px 16px rgba(0,0,0,0.6)', zIndex: 5000, maxHeight: '280px', overflowY: 'auto' }}>
                     {filteredGames.length > 0 ? (
@@ -227,7 +214,6 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
                 )}
               </div>
 
-              {/* SEARCH SUBMIT BUTTON */}
               <button
                 type="submit"
                 style={{
@@ -334,4 +320,6 @@ export const Searchbar = ({ fields }: SearchBarProps): React.JSX.Element => {
   );
 };
 
+// Sitecore layout extraction fallbacks
+export const Default = Searchbar;
 export default Searchbar;

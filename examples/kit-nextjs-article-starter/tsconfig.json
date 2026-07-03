@@ -1,5 +1,10 @@
 {
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "target": "ES2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
       ".sitecore/*": [
@@ -7,9 +12,11 @@
       ],
       "@/*": [
         "./src/*"
+      ],
+      "src/*": [
+        "./src/*"
       ]
     },
-    "target": "ES2017",
     "types": [
       "node",
       "jest",
@@ -26,12 +33,9 @@
     "noEmit": true,
     "esModuleInterop": true,
     "strictFunctionTypes": false,
-    "module": "esnext",
-    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "react-jsx",
     "incremental": true,
     "plugins": [
       {
