@@ -25,7 +25,7 @@ interface CommentsProps {
   fields?: any;
 }
 
-export default function Comments({ fields }: CommentsProps): React.JSX.Element {
+export default function Comments({ fields, params, rendering }: CommentsProps): React.JSX.Element {
   const [loggedInUser, setLoggedInUser] = useState<string>('');
   const [commentsList, setCommentsList] = useState<CommentItem[]>([]);
   const [newCommentInput, setNewCommentInput] = useState<string>('');
@@ -197,6 +197,9 @@ export default function Comments({ fields }: CommentsProps): React.JSX.Element {
   };
 
   const isUserAuthenticated = loggedInUser && loggedInUser.trim() !== '';
+
+  // TERMINAL PROJECT TASK INJECTION: Log properties before UI rendering output stream
+  console.log("=== SITECORE HEADLESS PROPS INSPECTOR ===", { fields, params, rendering });
 
   return (
     <div className="steam-matrix-ambient-wrapper" style={{ 

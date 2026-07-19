@@ -33,3 +33,4 @@
 !.sitecore/component-map.ts
 !.sitecore/component-map.client.ts
 .jest-cache
+sitecore.user.json

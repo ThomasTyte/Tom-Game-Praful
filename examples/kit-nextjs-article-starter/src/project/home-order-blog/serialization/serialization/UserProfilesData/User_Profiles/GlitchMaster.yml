@@ -1,0 +1,50 @@
+﻿---
+ID: "6fcf1db3-6ba5-410c-bd3f-756204bdc5dd"
+Parent: "8adb08b1-2e25-4446-8dac-8845ea97b989"
+Template: "92dea982-30f8-4d84-aaf1-6a86f73d0280"
+Path: "/sitecore/content/home-order-blog/homepage/Data/User_Profiles/GlitchMaster"
+SharedFields:
+- ID: "5bdbd647-4ba7-4930-9de7-78dfaaef121b"
+  Hint: Role
+  Value: Community Moderator
+- ID: "5d6df67a-73c0-4850-969c-4887ab43941a"
+  Hint: Saved_Payment_Methods
+  Value: MasterCard ending in 0115
+- ID: "5f412a7f-2e74-44cd-84cb-f5a70041157b"
+  Hint: ID
+  Value: User_007
+- ID: "a93d621e-5177-4976-bd18-ecf74e55dbf9"
+  Hint: Email
+  Value: chen@neonbyte.net
+- ID: "b40118cb-3f51-49eb-a6f4-0ab177a6fe61"
+  Hint: Username
+  Value: GlitchMaster
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "983ee5e2-f822-4268-a578-a96a704ce117"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20260609T174352Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\thomas@botgsolutions.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\thomas@botgsolutions.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "71bc04a2-5f32-4d22-b886-0fa68a6fe1bc"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\thomas@botgsolutions.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20260609T190554Z

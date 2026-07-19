@@ -1,0 +1,55 @@
+{
+  "namespace": "Project.home-order-blog.Profiles",
+  "references": [],
+  "items": {
+    "includes": [
+      {
+        "name": "UserProfilesData",
+        "database": "master",
+        "path": "/sitecore/content/home-order-blog/homepage/Data/User_Profiles",
+        "scope": "ItemAndDescendants"
+      },
+      {
+        "name": "ProfileRenderings",
+        "database": "master",
+        "path": "/sitecore/layout/Renderings/Feature/JSS Experience Accelerator/Communityprofiletracker",
+        "scope": "SingleItem"
+      },
+      {
+        "name": "TerminalRoute",
+        "database": "master",
+        "path": "/sitecore/content/home-order-blog/Homepage",
+        "scope": "SingleItem"
+      },
+      {
+        "name": "UserProfileTemplate",
+        "database": "master",
+        "path": "/sitecore/templates/Foundation/Experience Accelerator/TGP/User",
+        "scope": "ItemAndDescendants"
+      },
+      {
+        "name": "GlobalDataStore",
+        "database": "master",
+        "path": "/sitecore/content/home-order-blog/homepage/Data",
+        "scope": "ItemAndChildren",
+        "rules": [
+          {
+            "path": "/User_Profiles",
+            "scope": "Ignored",
+            "description": "Rule: Prevent overlapping with UserProfilesData include above."
+          },
+          {
+            "path": "/Games",
+            "scope": "SingleItem", 
+            "description": "Rule: Track the folder only. Ignore the 50k game cards to prevent memory crashes."
+          },
+          {
+            "path": "/Comments",
+            "scope": "Ignored",
+            "description": "Rule: Completely ignore user-generated comments to prevent Git merge conflicts."
+          }
+        ]
+      }
+    ]
+  }
+}
